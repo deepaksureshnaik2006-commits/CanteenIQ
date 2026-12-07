@@ -1,0 +1,23 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Local runtime SQLite database (auto-created on startup)
+backend/*.db
+backend/*.db-journal
+
+# Exclude ML training, datasets, notebooks, evaluation reports & report diagrams
+# (Only ml/models/*.pkl is needed at runtime by ml_api)
+report_figures/
+ml/results/
+ml/notebooks/
+ml/datasets/
+ml/train_wait_time.py
+ml/train_food_demand.py
+ml/train_crowd.py
+ml/requirements.txt
+.ipynb_checkpoints/

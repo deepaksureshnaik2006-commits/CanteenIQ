@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Canteen – Pre-Ordering &amp; Queue Management</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+            <path d="M7 2v20"></path>
+            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>SMART <span class="brand-accent">CANTEEN</span></h1>
+          <p class="subtitle">ML QUEUE &amp; PRE-ORDERING SYSTEM</p>
+        </div>
+      </div>
+
+      <nav id="landingNav" class="landing-nav">
+        <a href="#features">FEATURES</a>
+        <a href="#how-it-works">HOW IT WORKS</a>
+        <a href="#menu-preview">MENU</a>
+        <a href="#roles">ROLES</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div id="guestActions" class="guest-actions">
+          <button id="openSignInBtn" class="btn btn-nav-outline" type="button">Sign In</button>
+          <button id="openGetStartedBtn" class="btn btn-nav-primary" type="button">Get Started &rarr;</button>
+        </div>
+        <div id="userControls" class="user-controls hidden">
+          <span id="userBadge" class="user-pill"></span>
+          <button id="logoutBtn" class="btn btn-outline btn-sm" type="button">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LANDING PAGE (SHOWN WHEN LOGGED OUT) -->
+  <main id="authSection" class="landing-page">
+    <section class="hero-section">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          Campus Pre-Ordering &amp; ML Queue Intelligence
+        </div>
+
+        <h2 class="hero-title">
+          A Smart Canteen That<br />
+          <span class="hero-highlight">Predicts Every Queue.</span>
+        </h2>
+
+        <p class="hero-subtitle">
+          Smart Canteen allows students and staff to pre-order freshly prepared food, view live ML waiting-time
+          predictions, choose optimal pickup time slots, and monitor kitchen order status without standing in queues.
+        </p>
+
+        <div class="hero-cta-row">
+          <button id="heroGetStartedBtn" class="btn btn-hero-primary" type="button">GET STARTED &rarr;</button>
+          <a href="#features" class="btn btn-hero-secondary">EXPLORE FEATURES &gt;</a>
+        </div>
+
+        <div class="stat-cards-grid">
+          <div class="stat-card">
+            <span class="stat-label">WAIT TIME ACCURACY</span>
+            <strong class="stat-value">1.84 min</strong>
+            <span class="stat-sub">Random Forest MAE (R² 0.83)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">CROWD FORECASTING</span>
+            <strong class="stat-value">R² 0.90</strong>
+            <span class="stat-sub">Peak Lunch &amp; Snack Detection</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">CAMPUS MENU CATALOG</span>
+            <strong class="stat-value">36 Items</strong>
+            <span class="stat-sub">Demand Forecasted Daily</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">ROLE-BASED PORTALS</span>
+            <strong class="stat-value">3 Portals</strong>
+            <span class="stat-sub">Student &bull; Staff &bull; Manager</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="landing-section">
+      <div class="section-container">
+        <div class="landing-sec-head">
+          <span class="sec-kicker">SYSTEM CAPABILITIES</span>
+          <h3>Designed to Eliminate Canteen Waiting Lines</h3>
+        </div>
+        <div class="dark-grid-4">
+          <div class="dark-card">
+            <span class="dark-tag">PRE-ORDERING</span>
+            <h4>Online Menu &amp; Cart</h4>
+            <p>Browse 36 items across Breakfast, Lunch, Snacks, Beverages, and Ice Cream menus with live availability.</p>
+          </div>
+          <div class="dark-card">
+            <span class="dark-tag">MACHINE LEARNING</span>
+            <h4>ML Wait-Time Estimator</h4>
+            <p>Predicts preparation wait time in minutes from active orders ahead, item count, quantity, prep time, and hour.</p>
+          </div>
+          <div class="dark-card">
+            <span class="dark-tag">EXPRESS PICKUP</span>
+            <h4>Pickup Slots &amp; Payment</h4>
+            <p>Suggests practical pickup time windows after predicted readiness and supports fast simulated campus checkout.</p>
+          </div>
+          <div class="dark-card">
+            <span class="dark-tag">ANALYTICS</span>
+            <h4>Demand &amp; Crowd Insights</h4>
+            <p>Helps managers forecast daily item quantities and peak campus hours to cut food wastage and counter delays.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section id="how-it-works" class="landing-section">
+      <div class="section-container">
+        <div class="landing-sec-head">
+          <span class="sec-kicker">HOW IT WORKS</span>
+          <h3>Three Steps From Pre-Order to Pickup</h3>
+        </div>
+        <div class="dark-grid-3">
+          <div class="dark-card">
+            <span class="step-num">STEP 01</span>
+            <h4>Select Your Dishes</h4>
+            <p>Sign in with your college email, filter dishes by category or veg preference, and add items to your cart.</p>
+          </div>
+          <div class="dark-card">
+            <span class="step-num">STEP 02</span>
+            <h4>Check ML Wait &amp; Book Slot</h4>
+            <p>View your live predicted preparation time based on current kitchen load and select a matching pickup window.</p>
+          </div>
+          <div class="dark-card">
+            <span class="step-num">STEP 03</span>
+            <h4>Pay &amp; Track Live Status</h4>
+            <p>Confirm simulated payment to get a token number and watch status move from Placed to Ready for Pickup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU PREVIEW SECTION -->
+    <section id="menu-preview" class="landing-section">
+      <div class="section-container">
+        <div class="landing-sec-head">
+          <span class="sec-kicker">POPULAR CANTEEN FAVORITES</span>
+          <h3>Freshly Prepared Every Day (8:00 AM &ndash; 4:00 PM)</h3>
+        </div>
+        <div class="menu-preview-grid">
+          <div class="preview-item"><span>Masala Dosa</span><strong>&#8377;35</strong></div>
+          <div class="preview-item"><span>Idli Sambar (2 pcs)</span><strong>&#8377;25</strong></div>
+          <div class="preview-item"><span>Veg Meals (Full)</span><strong>&#8377;55</strong></div>
+          <div class="preview-item"><span>Veg Biryani</span><strong>&#8377;50</strong></div>
+          <div class="preview-item"><span>Filter Coffee</span><strong>&#8377;15</strong></div>
+          <div class="preview-item"><span>Masala Tea</span><strong>&#8377;12</strong></div>
+          <div class="preview-item"><span>Samosa (2 pcs)</span><strong>&#8377;20</strong></div>
+          <div class="preview-item"><span>Cold Coffee</span><strong>&#8377;35</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROLES SECTION -->
+    <section id="roles" class="landing-section">
+      <div class="section-container">
+        <div class="landing-sec-head">
+          <span class="sec-kicker">ACCESS PORTALS</span>
+          <h3>Dedicated Workflows for Every Campus Role</h3>
+        </div>
+        <div class="dark-grid-3">
+          <div class="dark-card">
+            <span class="dark-tag">STUDENT</span>
+            <h4>Ordering &amp; Tracking</h4>
+            <p>Pre-order meals, view ML wait-time estimates, choose pickup slots, and track live order preparation.</p>
+          </div>
+          <div class="dark-card">
+            <span class="dark-tag">STAFF</span>
+            <h4>Kitchen Queue Control</h4>
+            <p>Manage incoming order tokens and update status cleanly from Preparing to Ready for Pickup and Collected.</p>
+          </div>
+          <div class="dark-card">
+            <span class="dark-tag">MANAGER</span>
+            <h4>ML Forecasts &amp; Menu Admin</h4>
+            <p>Inspect hourly crowd and 36-item demand forecasts, manage menu availability, and oversee total order revenue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL (OPENED BY SIGN IN / GET STARTED) -->
+  <div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <h3>Welcome to Smart Canteen</h3>
+          <p class="modal-sub">Sign in or create an account with your college email.</p>
+        </div>
+        <button id="closeModalBtn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" type="button">Login</button>
+        <button id="tabRegister" class="tab" type="button">Register</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <div class="role-switch" id="loginRoleSwitch">
+          <button type="button" class="role-btn active" data-role="student">Student</button>
+          <button type="button" class="role-btn" data-role="staff">Staff</button>
+          <button type="button" class="role-btn" data-role="manager">Manager</button>
+        </div>
+        <label>
+          <span id="loginIdLabel">College Email ID</span>
+          <input type="email" id="loginEmail" required placeholder="Enter college mail ID" />
+        </label>
+        <label>
+          Password
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" required placeholder="Enter your password" />
+            <button
+              type="button"
+              class="eye-btn"
+              data-target="loginPassword"
+              aria-label="Toggle password visibility"
+              title="Show / Hide Password"
+            >
+              <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="eye-closed hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </label>
+        <button type="submit" class="btn btn-nav-primary btn-full">Login to Continue</button>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <div class="role-switch" id="regRoleSwitch">
+          <button type="button" class="role-btn active" data-role="student">Student</button>
+          <button type="button" class="role-btn" data-role="staff">Staff</button>
+          <button type="button" class="role-btn" data-role="manager">Manager</button>
+        </div>
+        <input type="hidden" id="regRole" value="student" />
+        <label>
+          Full Name
+          <input type="text" id="regName" required placeholder="Enter your full name" />
+        </label>
+        <label>
+          <span id="regIdLabel">College Email ID</span>
+          <input type="email" id="regEmail" required placeholder="Enter college mail ID" />
+        </label>
+        <label>
+          <span id="regCampusIdLabel">USN</span>
+          <input type="text" id="regCampusId" required placeholder="Enter your USN (e.g., 1RV22CS042)" />
+        </label>
+        <label>
+          Password
+          <div class="password-wrap">
+            <input type="password" id="regPassword" required minlength="4" placeholder="Create password (min 4 chars)" />
+            <button
+              type="button"
+              class="eye-btn"
+              data-target="regPassword"
+              aria-label="Toggle password visibility"
+              title="Show / Hide Password"
+            >
+              <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="eye-closed hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </label>
+        <button type="submit" class="btn btn-nav-primary btn-full">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED APP PORTALS -->
+  <div id="portalShell" class="container hidden">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- STUDENT / CUSTOMER PORTAL -->
+    <section id="studentSection" class="hidden">
+      <div class="portal-nav">
+        <div class="tabs">
+          <button id="navMenuTab" class="tab active" type="button">Order Food</button>
+          <button id="navMyOrdersTab" class="tab" type="button">My Orders &amp; Tracking</button>
+        </div>
+      </div>
+
+      <div id="studentOrderView" class="student-layout">
+        <div class="menu-panel">
+          <div class="card filter-bar">
+            <input type="search" id="menuSearch" placeholder="Search food items (e.g., Masala Dosa, Filter Coffee)..." />
+            <div id="categoryPills" class="category-pills">
+              <button class="cat-pill active" data-cat="all">All (36)</button>
+              <button class="cat-pill" data-cat="breakfast">Breakfast</button>
+              <button class="cat-pill" data-cat="lunch">Lunch</button>
+              <button class="cat-pill" data-cat="snacks">Snacks</button>
+              <button class="cat-pill" data-cat="beverages">Beverages</button>
+              <button class="cat-pill" data-cat="ice-cream">Ice Cream</button>
+            </div>
+          </div>
+          <div id="menuGrid" class="menu-grid"></div>
+        </div>
+
+        <aside class="cart-panel">
+          <div class="card sticky-cart">
+            <div class="card-header">
+              <h3>Your Pre-Order Cart</h3>
+              <span id="cartCountBadge" class="pill pill-neutral">0 items</span>
+            </div>
+
+            <div id="cartItems" class="cart-items">
+              <p class="muted small">Add food items from the menu to get a live estimated waiting time.</p>
+            </div>
+
+            <div id="mlEstimateBox" class="ml-box hidden">
+              <div class="ml-box-head">
+                <span class="tag-ml">ML Estimated Wait</span>
+                <span id="mlQueueLevel" class="pill">--</span>
+              </div>
+              <div class="ml-wait-value">
+                <span id="mlWaitMinutes">--</span> <small>min estimated wait</small>
+              </div>
+              <p id="mlWaitDetails" class="muted small"></p>
+            </div>
+
+            <div id="checkoutControls" class="checkout-controls hidden">
+              <div class="summary-row">
+                <span>Order Total</span>
+                <strong id="cartTotal">&#8377;0</strong>
+              </div>
+
+              <label>
+                Select Pickup Time Slot
+                <select id="pickupSlotSelect"></select>
+              </label>
+
+              <div class="summary-row small muted">
+                <span>Payment Mode</span>
+                <strong>UPI ID</strong>
+              </div>
+
+              <button id="placeOrderBtn" class="btn btn-primary btn-full" type="button">
+                Proceed to Pay via UPI &rarr;
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="studentTrackingView" class="hidden">
+        <div class="section-head">
+          <h3>My Pre-Orders &amp; Live Status</h3>
+          <button id="refreshMyOrdersBtn" class="btn btn-outline btn-sm" type="button">Refresh Status</button>
+        </div>
+        <div id="myOrdersList" class="orders-list"></div>
+      </div>
+    </section>
+
+    <!-- STAFF PORTAL (KITCHEN & COUNTER OPERATIONS ONLY) -->
+    <section id="staffSection" class="hidden">
+      <div class="section-head">
+        <div>
+          <h3>Kitchen Staff Queue &amp; Preparation</h3>
+          <p class="muted small">Update incoming pre-orders as they move from kitchen preparation to express pickup.</p>
+        </div>
+        <button id="refreshStaffOrdersBtn" class="btn btn-outline btn-sm" type="button">Refresh Queue</button>
+      </div>
+      <div id="staffOrdersList" class="orders-list"></div>
+    </section>
+
+    <!-- MANAGER PORTAL (ML FORECASTS, MENU CONTROL & REVENUE OVERVIEW) -->
+    <section id="managerSection" class="hidden">
+      <div class="portal-nav">
+        <div class="tabs">
+          <button id="navMgrInsightsTab" class="tab active" type="button">ML Demand &amp; Crowd Forecasts</button>
+          <button id="navMgrMenuTab" class="tab" type="button">Menu &amp; Availability Control</button>
+          <button id="navMgrOrdersTab" class="tab" type="button">Orders &amp; Revenue Overview</button>
+        </div>
+      </div>
+
+      <div id="managerInsightsView">
+        <div class="card context-bar">
+          <div class="context-grid">
+            <label>
+              Day of Week
+              <select id="insightDow">
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+                <option value="6">Saturday</option>
+                <option value="0">Sunday</option>
+              </select>
+            </label>
+            <label>
+              Month
+              <select id="insightMonth">
+                <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option>
+                <option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option>
+                <option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option>
+                <option value="10" selected>Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+              </select>
+            </label>
+            <label>
+              Temp (&deg;C)
+              <input type="number" id="insightTemp" value="26" min="10" max="45" step="0.5" />
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="insightHoliday" /> Holiday
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="insightExam" /> Exam Period
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="insightRain" /> Rainy Day
+            </label>
+            <button id="loadInsightsBtn" class="btn btn-primary" type="button">Update Forecasts</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <span class="muted small">Active Kitchen Queue</span>
+            <strong id="kpiActiveQueue">--</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="muted small">Ready for Pickup</span>
+            <strong id="kpiReadyOrders">--</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="muted small">Predicted Peak Hour</span>
+            <strong id="kpiPeakHour">--</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="muted small">Est. Wait (2-Item Order)</span>
+            <strong id="kpiTypicalWait">--</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Predicted Hourly Order Volume (8:00 AM &ndash; 4:00 PM)</h3>
+            <span class="tag-ml">ML Crowd Forecast</span>
+          </div>
+          <div id="crowdChart" class="crowd-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Predicted Daily Food Demand by Item (36 Menu Items)</h3>
+            <span class="tag-ml">ML Demand Forecast</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Food Item</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th>Price</th>
+                  <th>Prep Time</th>
+                  <th>Predicted Daily Qty</th>
+                </tr>
+              </thead>
+              <tbody id="demandTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="managerMenuView" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3>Menu Availability &amp; Pricing Control</h3>
+            <button id="refreshMgrMenuBtn" class="btn btn-outline btn-sm" type="button">Refresh Menu</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Food Item</th>
+                  <th>Category</th>
+                  <th>Price (&#8377;)</th>
+                  <th>Prep (min)</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="mgrMenuTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="managerOrdersView" class="hidden">
+        <div class="section-head">
+          <div>
+            <h3>Canteen Orders &amp; Revenue Overview</h3>
+            <p class="muted small">Total Simulated Order Value: <strong id="mgrTotalRevenue">&#8377;0</strong></p>
+          </div>
+          <button id="refreshMgrOrdersBtn" class="btn btn-outline btn-sm" type="button">Refresh Overview</button>
+        </div>
+        <div id="mgrOrdersList" class="orders-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- UPI ID PAYMENT MODAL -->
+  <div id="paymentModal" class="modal-backdrop hidden">
+    <div class="modal-card pay-modal-card">
+      <div class="modal-top">
+        <div>
+          <h3>Pay via UPI ID</h3>
+          <p id="payModalSub" class="modal-sub">Order Total: &#8377;0</p>
+        </div>
+        <button id="closePayModalBtn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="payUpiPanel" class="pay-panel">
+        <label>
+          Enter Your UPI ID
+          <input type="text" id="payUpiId" required placeholder="e.g., name@okicici or 9876543210@ybl" />
+        </label>
+      </div>
+
+      <button id="confirmPayBtn" class="btn btn-nav-primary btn-full" type="button" style="margin-top:14px;">
+        Pay Now
+      </button>
+    </div>
+  </div>
+
+  <!-- GENERATED RECEIPT MODAL -->
+  <div id="receiptModal" class="modal-backdrop hidden">
+    <div class="modal-card receipt-modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="pill pill-ok">Payment Successful</span>
+          <h3 style="margin-top:8px;">Order Receipt Generated</h3>
+        </div>
+        <button id="closeReceiptModalBtn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="receiptPreview" class="receipt-paper"></div>
+
+      <div class="receipt-actions">
+        <button id="downloadReceiptBtn" class="btn btn-nav-primary" type="button">Download Receipt</button>
+        <button id="goToTrackingBtn" class="btn btn-nav-outline" type="button">Track Order &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FOR LANDING VIEW TOO -->
+  <div id="globalToast" class="toast hidden"></div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
